@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const date = String(body.business_date || "");
     const html = String(body.html || "");
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new Error("A valid report date is required.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("A valid report date is required.");
     if (!html || html.length > 500000) throw new Error("The report content is missing or too large.");
 
     const recipient = "mobliean236@gmail.com";
