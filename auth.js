@@ -110,11 +110,29 @@
       return;
     }
     window.MAISON_PROFILE = profile;
+    const { data:membership, error:membershipError } = await client.from("property_memberships")
+      .select("property_id, properties(name, city)")
+      .eq("user_id", session.user.id).limit(1).maybeSingle();
+    if (membershipError) {
+      message("Profile loaded, but property access failed: " + membershipError.message);
+      return;
+    }
+    if (!membership) {
+      message("Your Owner account has no property assigned yet.");
+      return;
+    }
+    window.MAISON_PROPERTY_ID = membership.property_id;
+    const propertyName = membership.properties?.name || "MAISON property";
+    const propertyCity = membership.properties?.city || "";
+    const propertyLabel = document.getElementById("dashboard-property");
+    if (propertyLabel) propertyLabel.textContent = propertyName + (propertyCity ? " · " + propertyCity : "") + " · Live operational overview";
+
     const name = document.querySelector(".avatar");
     if (name) name.textContent = (profile.full_name || "M").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
     const role = document.querySelector(".sidebar-bottom small");
     if (role) role.textContent = profile.role.toUpperCase().replaceAll("_"," ") + " · SECURE SESSION";
     overlay.classList.add("auth-hidden");
+    if (typeof window.loadDashboard === "function") window.loadDashboard();
     document.body.classList.remove("auth-locked");
   }
 
