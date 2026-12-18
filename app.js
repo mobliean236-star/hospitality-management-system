@@ -215,7 +215,7 @@ async function checkoutPOS(){
  const items=posCart.map(x=>({sale_id:sale.id,item_name:x.name,quantity:x.quantity,unit_price:x.price,line_total:x.price*x.quantity}));
  const {error:itemError}=await client.from('sale_items').insert(items);
  if(itemError){msg.textContent='Sale '+receipt+' was saved, but its items could not be saved: '+itemError.message;button.disabled=false;await loadPOSData();return;}
- msg.textContent='Payment recorded. Receipt '+receipt;toast('Payment recorded successfully.');posCart=[];document.getElementById('pos-discount').value='0';document.getElementById('pos-guest').value='';renderPOSCart();button.disabled=false;await loadPOSData();if(typeof loadDashboard==='function')loadDashboard();
+ msg.textContent='Payment recorded. Receipt '+receipt;toast('Payment recorded successfully.');posCart=[];document.getElementById('pos-guest').value='';renderPOSCart();button.disabled=false;await loadPOSData();if(typeof loadDashboard==='function')loadDashboard();
 }
 async function sendOrderToKitchen(){
  const client=window.MAISON_SUPABASE,propertyId=window.MAISON_PROPERTY_ID,msg=document.getElementById('pos-message');
