@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>Maison — Hospitality Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span><b>MAISON</b><small>HOSPITALITY GROUP</small></span></a>
+      <div class="property-switch"><small>PROPERTY</small><strong>Luang Prabang <span>⌄</span></strong><em>Flagship location</em></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="reservations"><span>▦</span> Reservations</button>
+        <button class="nav-item" data-page="pos"><span>＋</span> Point of Sale</button>
+        <button class="nav-item" data-page="operations"><span>✓</span> Daily Operations</button>
+        <button class="nav-item" data-page="staff"><span>♙</span> Team & Shifts</button>
+        <button class="nav-item" data-page="inventory"><span>▤</span> Inventory</button>
+        <button class="nav-item" data-page="reports"><span>⌁</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>All systems operational</span><small>DEMO WORKSPACE · V1.0</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu">☰</button><div><small id="today-label">HOSPITALITY / OVERVIEW</small><h1 id="page-title">Good morning.</h1></div><div class="top-actions"><span class="date-chip" id="date-chip"></span><button class="avatar" title="Demo manager">JM</button></div></header>
+      <section id="page-content" class="page-content"></section>
+      <footer>MAISON HOSPITALITY GROUP <span>BUILT FOR THOUGHTFUL SERVICE</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
