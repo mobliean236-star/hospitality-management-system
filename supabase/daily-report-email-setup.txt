@@ -1,0 +1,5 @@
+-- MAISON daily report email function configuration.
+-- Set these secrets in Supabase Dashboard > Project Settings > Edge Functions > Secrets:
+-- RESEND_API_KEY: API key from the email provider
+-- DAILY_REPORT_FROM: verified sender address, e.g. reports@yourdomain.com
+-- The recipient is restricted to the owner's configured address in the frontend.
