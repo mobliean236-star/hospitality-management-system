@@ -385,7 +385,10 @@ function dailyReportText(){
  const date=dailyReportValue('service-report-date'),sections=[];
  const add=(name,text)=>sections.push('<h2>'+esc(name)+'</h2><p>'+esc(text||'—').replace(/\n/g,'<br>')+'</p>');
  add('DAILY INFO',dailyReportValue('daily-info'));add('DAILY MAINTENANCE',dailyReportValue('daily-maintenance'));add('DAILY GARDENER',dailyReportValue('daily-gardener'));
- const checked=[...document.querySelectorAll('[data-report-check]:checked')].map(x=>x.parentElement.innerText.trim());add('DAILY CLEANING',checked.join('\n'));
+ const checklistRows=[...document.querySelectorAll('[data-report-check]')];
+ const checklistGroups=new Map();
+ checklistRows.forEach(input=>{const group=input.dataset.reportCheck||'DAILY CLEANING';if(!checklistGroups.has(group))checklistGroups.set(group,[]);const task=input.parentElement.querySelector('span')?.innerText.trim()||input.parentElement.innerText.trim();checklistGroups.get(group).push((input.checked?'[COMPLETED] ':'[NOT COMPLETED] ')+task);});
+ add('DAILY CLEANING CHECKLISTS',[...checklistGroups.entries()].map(([group,items])=>group+'\\n'+items.join('\\n')).join('\\n\\n'));
  for(const p of ['breakfast','lunch','dinner']){
   const fields=p==='breakfast'?['covers','walkins','infants','rooms','boxes']:p==='lunch'?['covers','walkins','direct','hotel']:['covers','walkins','direct','online','hotel'];
   const metrics=fields.map(k=>k.toUpperCase()+': '+dailyReportNum(p+'-'+k)).join(' · ');
