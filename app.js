@@ -400,6 +400,6 @@ async function sendDailyReport(){
  const client=window.MAISON_SUPABASE,propertyId=window.MAISON_PROPERTY_ID;if(!client||!propertyId){toast('Sign in and select a property first.');return;}
  const btn=document.getElementById('send-daily-report'),msg=document.getElementById('daily-report-message');btn.disabled=true;msg.textContent='Preparing report…';
  try{const html=dailyReportText();const result=await client.functions.invoke('send-daily-report',{body:{to:email,business_date:date,html}});if(result.error)throw result.error;msg.textContent='Report sent to '+email+'.';toast('Daily report sent.');}
- catch(e){msg.textContent='Sending failed: '+(e.message||String(e));toast('Could not send report.');}
+ catch(e){let detail=e.message||String(e);try{if(e.context&&typeof e.context.clone==='function'){const body=await e.context.clone().json();if(body?.error)detail=body.error;else if(body?.message)detail=body.message;}}catch(_){}msg.textContent='Sending failed: '+detail;toast('Could not send report.');}
  finally{btn.disabled=false;}
 }
