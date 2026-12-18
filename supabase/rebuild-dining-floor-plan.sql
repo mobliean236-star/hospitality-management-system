@@ -13,9 +13,15 @@ declare
   table_labels text[];
   zone_number integer;
 begin
-  select count(*), min(id) into property_count, target_property
+  select count(*) into property_count
   from public.properties
   where is_active = true;
+
+  select id into target_property
+  from public.properties
+  where is_active = true
+  order by created_at
+  limit 1;
 
   if property_count <> 1 then
     raise exception 'Expected exactly one active property, found %. Stop without changing anything; select the target property explicitly first.', property_count;
