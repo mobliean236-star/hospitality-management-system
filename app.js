@@ -136,7 +136,7 @@ async function checkoutPOS(){
  const subtotal=posCart.reduce((sum,x)=>sum+x.price*x.quantity,0),discount=Math.max(0,Number(document.getElementById('pos-discount').value||0));if(discount>subtotal){msg.textContent='Discount cannot exceed the subtotal.';return;}
  const total=subtotal-discount,payment=document.getElementById('pos-payment').value,user=(await client.auth.getUser()).data.user;
  const receipt='M-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
- const payload={property_id:propertyId,receipt_number:receipt,business_date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Vientiane'}),subtotal,discount,total,currency:'LAK',payment_method:payment,created_by:user?.id||null};
+ const payload={property_id:propertyId,receipt_number:receipt,business_date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Vientiane'}),subtotal,discount,total,currency:'LAK',payment_method:payment,table_id:document.getElementById('pos-table').value||null,created_by:user?.id||null};
  const button=document.getElementById('pos-checkout');button.disabled=true;msg.textContent='Saving payment…';
  const {data:sale,error}=await client.from('sales').insert(payload).select('id').single();if(error){msg.textContent='Payment save failed: '+error.message;button.disabled=false;return;}
  const items=posCart.map(x=>({sale_id:sale.id,item_name:x.name,quantity:x.quantity,unit_price:x.price,line_total:x.price*x.quantity}));
